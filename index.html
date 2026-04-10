@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Weather App</title>
+    <meta name="description" content="A beautiful and modern weather application built with HTML, CSS, and Vanilla JavaScript.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-container" id="bg-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="app-wrapper">
+        <div class="weather-card">
+            <header>
+                <h1>Weather</h1>
+                <p>Enter a city to get real-time weather</p>
+            </header>
+
+            <form id="search-form" class="search-box">
+                <i class="fa-solid fa-location-dot location-icon"></i>
+                <input type="text" id="city-input" placeholder="E.g. New York, London, Tokyo..." autocomplete="off">
+                <button type="submit" aria-label="Search City" id="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+
+            <div id="loading" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <div id="error-message" class="error-msg hidden">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="error-text">City not found. Please try again.</span>
+            </div>
+
+            <section id="weather-result" class="weather-info hidden">
+                <div class="location-header">
+                    <h2 id="city-name">--</h2>
+                    <span id="country-name">--</span>
+                </div>
+                
+                <div class="main-temp-wrapper">
+                    <div class="weather-icon-large" id="main-weather-icon">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <div class="temp-display">
+                        <span id="temperature" class="temp-value">--</span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                    <p id="weather-description" class="weather-desc">----</p>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fa-solid fa-wind"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Wind</span>
+                            <span id="wind-speed" class="detail-value">-- km/h</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-temperature-arrow-up"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">High</span>
+                            <span id="temp-high" class="detail-value">--°</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-temperature-arrow-down"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Low</span>
+                            <span id="temp-low" class="detail-value">--°</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
